@@ -12,83 +12,83 @@ const EMAIL_LOJA = "bejuestore@gmail.com";
 const produtos = [
   {
     id: "produto-exemplo-1",
-    nome: "Produto exemplo 1 — substituir",
+    nome: "Achado para organizar a casa",
     categoria: "Casa e utilidades",
     beneficio: "Organiza a rotina e economiza espaço em casa.",
     uso: "No uso real: entra naquele canto que vive bagunçado e devolve a bancada livre para o resto do dia.",
-    preco: "R$ 00,00",
-    parcelamento: "ou em até 12x no cartão*",
+    preco: "Ver preço atual",
+    parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "Mais procurado",
     link: "#",
-    imagemTexto: "Foto do produto"
+    imagemTexto: "Foto em breve"
   },
   {
     id: "produto-exemplo-2",
-    nome: "Produto exemplo 2 — substituir",
+    nome: "Achado para o dia a dia no celular",
     categoria: "Tecnologia",
     beneficio: "Deixa celular, mesa e dia a dia mais práticos.",
     uso: "No uso real: fica na mesa ou na bolsa e corta aquela interrupção boba que se repete todo dia.",
-    preco: "R$ 00,00",
-    parcelamento: "ou em até 12x no cartão*",
+    preco: "Ver preço atual",
+    parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "Novidade",
     link: "#",
-    imagemTexto: "Foto do produto"
+    imagemTexto: "Foto em breve"
   },
   {
     id: "produto-exemplo-3",
-    nome: "Produto exemplo 3 — substituir",
+    nome: "Achado de cuidado pessoal",
     categoria: "Beleza e cuidados",
     beneficio: "Cuidado pessoal simples, sem rotina complicada.",
     uso: "No uso real: encaixa em poucos minutos de manhã ou à noite, sem virar mais uma obrigação.",
-    preco: "R$ 00,00",
-    parcelamento: "ou em até 12x no cartão*",
+    preco: "Ver preço atual",
+    parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "",
     link: "#",
-    imagemTexto: "Foto do produto"
+    imagemTexto: "Foto em breve"
   },
   {
     id: "produto-exemplo-4",
-    nome: "Produto exemplo 4 — substituir",
+    nome: "Achado para se movimentar",
     categoria: "Esporte e lazer",
     beneficio: "Para se movimentar mais e recuperar energia.",
     uso: "No uso real: acompanha o treino, a caminhada ou o fim de semana sem pesar na mochila.",
-    preco: "R$ 00,00",
-    parcelamento: "ou em até 12x no cartão*",
+    preco: "Ver preço atual",
+    parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "",
     link: "#",
-    imagemTexto: "Foto do produto"
+    imagemTexto: "Foto em breve"
   },
   {
     id: "produto-exemplo-5",
-    nome: "Produto exemplo 5 — substituir",
+    nome: "Achado para facilitar a limpeza",
     categoria: "Casa e utilidades",
     beneficio: "Corta tarefa repetida e facilita a limpeza.",
     uso: "No uso real: resolve em minutos a tarefa que hoje toma o dobro do tempo na faxina da semana.",
-    preco: "R$ 00,00",
-    parcelamento: "ou em até 12x no cartão*",
+    preco: "Ver preço atual",
+    parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "Custo-benefício",
     link: "#",
-    imagemTexto: "Foto do produto"
+    imagemTexto: "Foto em breve"
   },
   {
     id: "produto-exemplo-6",
-    nome: "Produto exemplo 6 — substituir",
+    nome: "Acessório pequeno, ajuda grande",
     categoria: "Tecnologia",
     beneficio: "Acessório pequeno, ganho grande no dia a dia.",
     uso: "No uso real: pequeno o bastante para estar sempre à mão quando o problema aparece.",
-    preco: "R$ 00,00",
-    parcelamento: "ou em até 12x no cartão*",
+    preco: "Ver preço atual",
+    parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "",
     link: "#",
-    imagemTexto: "Foto do produto"
+    imagemTexto: "Foto em breve"
   }
 ];
 
 const categorias = [
-  { nome: "Casa e utilidades", descricao: "Organizar, limpar e facilitar a rotina." },
-  { nome: "Tecnologia", descricao: "Acessórios e gadgets para o dia a dia." },
-  { nome: "Beleza e cuidados", descricao: "Cuidado pessoal e bem-estar." },
-  { nome: "Esporte e lazer", descricao: "Movimento, energia e tempo livre." }
+  { nome: "Casa e utilidades", descricao: "Para a casa funcionar sem você se matar." },
+  { nome: "Tecnologia", descricao: "Pequenas ajudas para celular, mesa e bolsa." },
+  { nome: "Beleza e cuidados", descricao: "Cuidar de você em poucos minutos." },
+  { nome: "Esporte e lazer", descricao: "Para se mexer, respirar e recarregar." }
 ];
 
 // ---------- Estado ----------
@@ -244,7 +244,7 @@ function renderProdutos() {
     grid.appendChild(card);
   });
   emptyState.hidden = visiveis.length > 0;
-  resultCount.textContent = visiveis.length === 1 ? "1 produto na vitrine" : visiveis.length + " produtos na vitrine";
+  resultCount.textContent = visiveis.length === 1 ? "1 achado para você olhar" : visiveis.length + " achados para você olhar";
   $("fav-count").textContent = "(" + favoritos.size + ")";
   renderExplore();
 }
@@ -494,7 +494,17 @@ $("interest-form").addEventListener("submit", (event) => {
   }
   mostrarToast("Obrigado, " + nome + "! Abrimos o canal escolhido com sua mensagem pronta.");
 });
-$("whatsapp-cta").href = "https://wa.me/" + WHATSAPP_LOJA;
+const whatsappConfigurado = /^\d{12,13}$/.test(WHATSAPP_LOJA) && !/^55(0+)$/.test(WHATSAPP_LOJA);
+if (whatsappConfigurado) { $("whatsapp-cta").href = "https://wa.me/" + WHATSAPP_LOJA; }
+else { $("whatsapp-cta").hidden = true; document.querySelectorAll('[data-channel="whatsapp"]').forEach((b) => { b.hidden = true; }); }
+document.addEventListener("click", (event) => {
+  const compra = event.target.closest("a.btn-buy, .compare-table a.btn");
+  if (compra && (compra.getAttribute("href") === "#" || !compra.getAttribute("href"))) {
+    event.preventDefault();
+    mostrarToast("Esse achado entra na loja já já. Deixa seu nome aqui embaixo que a gente te avisa.");
+    document.getElementById("interesse").scrollIntoView({ behavior: "smooth" });
+  }
+});
 
 // ---------- Inicio ----------
 renderCategorias();

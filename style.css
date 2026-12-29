@@ -334,3 +334,20 @@ body.modal-open{overflow:hidden}
 .chip,.btn-small,summary{min-height:44px}
 summary{display:flex;align-items:center}
 @media(max-width:759px){.hero{padding:52px 20px 76px}.section{padding:56px 18px}.nav{padding:10px 14px}.compare-bar{bottom:84px}.interest-actions .btn{flex:1}}
+
+/* Toque leve e suave 2026-12-29 — logo clara no cabeçalho, mais creme e respiro */
+body{background:radial-gradient(1000px 480px at 88% -140px,rgba(20,107,120,.10),transparent 62%),radial-gradient(900px 520px at -12% 30%,rgba(249,230,204,.95),transparent 62%),linear-gradient(180deg,#fffaf1 0%,#fdf3e2 48%,#fff8ec 100%)}
+.topbar{background:linear-gradient(90deg,#fdf3e2,var(--cream) 45%,#fff8ec);border-bottom-color:rgba(8,62,72,.08)}
+.nav{color:var(--petrol);background:linear-gradient(180deg,rgba(255,250,241,.92),rgba(249,230,204,.86));border-bottom:1px solid rgba(8,62,72,.10);box-shadow:0 8px 26px rgba(8,62,72,.08)}
+.nav nav{color:var(--petrol)}
+.nav .btn{background:linear-gradient(180deg,var(--petrol-700),var(--petrol));color:var(--cream);border-color:rgba(8,62,72,.25);box-shadow:0 8px 20px rgba(8,62,72,.20)}
+.nav .btn-ghost{color:var(--petrol)!important;border-color:rgba(8,62,72,.35)!important;background:rgba(255,255,255,.45)!important}
+.logo img{height:42px}
+.hero{padding:84px 22px 104px;background:radial-gradient(760px 420px at 50% -90px,rgba(249,230,204,.28),transparent 64%),radial-gradient(980px 560px at 112% 18%,rgba(20,107,120,.38),transparent 60%),linear-gradient(168deg,#0d5563 0%,var(--petrol) 52%,#06333f 100%)}
+.hero-logo{filter:drop-shadow(0 14px 28px rgba(0,0,0,.18))}
+.section{padding:84px 22px}
+.section-alt{background:radial-gradient(900px 420px at 8% -60px,rgba(20,107,120,.08),transparent 60%),linear-gradient(180deg,#fdf3e2 0%,#f9ecd4 52%,#fdf6ea 100%)}
+.card{box-shadow:0 5px 18px rgba(8,62,72,.06)}
+.product .thumb,.modal-thumb{background:radial-gradient(420px 220px at 18% -30%,rgba(249,230,204,.38),transparent 62%),linear-gradient(150deg,#146b78,var(--petrol) 58%,#06333f)}
+footer{background:radial-gradient(820px 380px at 88% -80px,rgba(20,107,120,.38),transparent 60%),linear-gradient(180deg,var(--petrol) 0%,#06333f 100%)}
+@media(max-width:759px){.hero{padding:60px 20px 84px}.section{padding:60px 18px}.logo img{height:38px}}

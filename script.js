@@ -413,6 +413,9 @@ function fecharModal() {
   backdrop.hidden = true;
   modalProdutoId = null;
   document.body.classList.remove("modal-open");
+  if (location.hash.startsWith("#produto=")) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   if (focoAnterior && document.contains(focoAnterior)) focoAnterior.focus();
 }
 function atualizarModalSeAberto(id) {
@@ -500,8 +503,11 @@ renderProdutos();
 renderComparacao();
 $("year").textContent = new Date().getFullYear();
 
-// Link direto de produto compartilhado (#produto=id) abre a vista rapida.
+// Link direto de produto compartilhado (#produto=id) abre a vista rapida
+// somente se o id existir. Parametro invalido nao abre modal vazio.
 if (location.hash.startsWith("#produto=")) {
-  const id = decodeURIComponent(location.hash.slice("#produto=".length));
-  if (produtoPorId(id)) abrirModal(id, null);
+  let id = "";
+  try { id = decodeURIComponent(location.hash.slice("#produto=".length)); } catch (e) { id = ""; }
+  if (id && produtoPorId(id)) abrirModal(id, null);
+  else backdrop.hidden = true;
 }

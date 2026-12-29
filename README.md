@@ -1,26 +1,33 @@
 # Bejue Store
 
-Site-vitrine da Bejue Store, loja de produtos variados com compra finalizada pelo Mercado Livre.
+Site-vitrine da Bejue Store, loja de produtos variados. O site mostra os produtos de forma persuasiva e dinâmica; o botão **Comprar agora** leva para a página de finalização de cada produto.
 
 ## Arquivos
 
 - `index.html` — estrutura e textos da página.
-- `style.css` — visual clean estilo Apple, mobile primeiro.
-- `script.js` — lista de produtos em destaque.
+- `style.css` — visual clean estilo Apple, mobile primeiro, paleta verde-petróleo `#083e48` e creme `#f9e6cc`.
+- `script.js` — lista de produtos, categorias, busca e filtro da vitrine.
+- `logo-bejue-recortada.png` — logomarca oficial usada no site.
+- `favicon.png` — ícone do site.
 
 ## Como editar produtos, preços e links
 
 1. Abra `script.js`.
-2. Na lista `produtos`, troque `nome`, `categoria`, `preco` e `link` de cada item pelos dados reais do anúncio no Mercado Livre.
-3. Para adicionar produto, copie um bloco `{ ... }` e cole antes do `];`, separando com vírgula.
-4. Salve e faça commit. O GitHub Pages atualiza em alguns minutos.
+2. Na lista `produtos`, troque `nome`, `categoria`, `beneficio`, `preco`, `parcelamento`, `selo` e `link` de cada item pelos dados reais do produto.
+3. O campo `link` é o endereço de finalização da compra daquele produto. Cada produto pode ter um link diferente.
+4. Para adicionar produto, copie um bloco `{ ... }` e cole antes do `];`, separando com vírgula.
+5. Salve e faça commit. O GitHub Pages atualiza em alguns minutos.
 
-Os produtos atuais são exemplos de vitrine. Não publique preço ou link de exemplo como se fosse real.
+Os 6 produtos atuais são exemplos de vitrine. Não publique nome, preço ou link de exemplo como se fosse real.
 
-## WhatsApp
+## Selos e condições
 
-Em `index.html`, troque `5500000000000` pelo número oficial com DDI e DDD, só números.
+Os selos "Compra protegida*", "Envio rápido*" e "Troca fácil*" e o parcelamento genérico são textos editáveis. Antes de publicar um produto real, confirme as condições vigentes dele e ajuste o texto para não prometer o que não vale para aquele item.
+
+## WhatsApp e e-mail
+
+Em `index.html`, troque `5500000000000` pelo número oficial com DDI e DDD, só números. O e-mail da loja no rodapé é bejuestore@gmail.com.
 
 ## Publicação no GitHub Pages
 
-Em **Settings > Pages**, em **Build and deployment**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e salve. A URL esperada é https://zazejuan.github.io/bejue-store/
+Em **Settings > Pages**, em **Build and deployment**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e salve. A URL do site é https://bejue-store.github.io/bejue-store/

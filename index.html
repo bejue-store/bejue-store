@@ -3,88 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bejue Store — Produtos variados, compra simples</title>
-<meta name="description" content="Bejue Store: produtos variados com compra pelo Mercado Livre. Escolha, clique e finalize com segurança na plataforma.">
+<title>Bejue Store — Achados que facilitam seu dia</title>
+<meta name="description" content="Bejue Store: produtos selecionados para casa, tecnologia, beleza e lazer. Escolha, clique em Comprar agora e finalize com segurança.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="topbar">Seleção da semana · confira preço e condições ao finalizar a compra</div>
 <header class="nav">
   <a class="logo" href="#" aria-label="Bejue Store — início"><img src="logo-bejue-recortada.png" alt="bejue"></a>
   <nav>
     <a href="#categorias">Categorias</a>
-    <a href="#destaques">Destaques</a>
+    <a href="#vitrine">Vitrine</a>
     <a href="#como-comprar">Como comprar</a>
     <a href="#faq">Dúvidas</a>
   </nav>
-  <a class="btn btn-small" href="#destaques">Ver produtos</a>
+  <a class="btn btn-small" href="#vitrine">Comprar agora</a>
 </header>
 
 <main>
   <section class="hero">
     <img class="hero-logo" src="logo-bejue-recortada.png" alt="bejue">
     <p class="eyebrow">Bejue Store</p>
-    <h1>Produtos variados.<br>Compra simples.</h1>
-    <p class="sub">Uma seleção prática para o dia a dia, com finalização de compra pelo Mercado Livre.</p>
+    <h1>Achados que<br>facilitam seu dia.</h1>
+    <p class="sub">Produtos selecionados para casa, tecnologia, beleza e lazer — escolhidos pelo benefício, não pelo barulho.</p>
     <div class="hero-actions">
-      <a class="btn" href="#destaques">Ver destaques</a>
+      <a class="btn" href="#vitrine">Ver a vitrine</a>
       <a class="link" href="#como-comprar">Como funciona &rsaquo;</a>
     </div>
+    <ul class="trust">
+      <li>Compra protegida*</li>
+      <li>Envio rápido*</li>
+      <li>Troca fácil*</li>
+    </ul>
+    <p class="fine-hero">*Condições editáveis: confirme as condições vigentes de cada produto antes de publicar.</p>
   </section>
 
   <section id="categorias" class="section">
-    <h2>Categorias</h2>
-    <p class="section-sub">Escolha por onde começar.</p>
-    <div class="grid grid-4">
-      <article class="card category"><h3>Casa e utilidades</h3><p>Itens práticos para organizar e facilitar a rotina.</p></article>
-      <article class="card category"><h3>Tecnologia</h3><p>Acessórios e gadgets para o dia a dia.</p></article>
-      <article class="card category"><h3>Beleza e cuidados</h3><p>Produtos de cuidado pessoal e bem-estar.</p></article>
-      <article class="card category"><h3>Esporte e lazer</h3><p>Equipamentos e acessórios para se movimentar.</p></article>
-    </div>
+    <h2>Comece pela categoria</h2>
+    <p class="section-sub">Toque numa categoria e a vitrine se organiza para você.</p>
+    <div class="grid grid-4" id="category-grid"></div>
   </section>
 
-  <section id="destaques" class="section section-alt">
-    <h2>Produtos em destaque</h2>
-    <p class="section-sub">Exemplos de vitrine. Substitua nome, preço e link pelos produtos reais no arquivo script.js.</p>
+  <section id="vitrine" class="section section-alt">
+    <h2>Vitrine Bejue</h2>
+    <p class="section-sub">Busque, filtre e escolha. Os itens abaixo são exemplos editáveis — substitua pelos produtos reais no arquivo script.js.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+      <div class="chips" id="filter-chips" role="group" aria-label="Filtrar por categoria"></div>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
     <div id="product-grid" class="grid grid-3"></div>
+    <p class="empty" id="empty-state" hidden>Nenhum produto encontrado. Limpe a busca ou escolha outra categoria.</p>
   </section>
 
   <section class="section">
-    <h2>Por que comprar pelo Mercado Livre</h2>
+    <h2>Por que comprar na Bejue</h2>
+    <p class="section-sub">Curadoria simples: só entra o que resolve um problema real da rotina.</p>
     <div class="grid grid-3">
-      <article class="card"><h3>Pagamento na plataforma</h3><p>Você finaliza a compra dentro do Mercado Livre, com os meios de pagamento disponíveis por lá.</p></article>
-      <article class="card"><h3>Acompanhamento do pedido</h3><p>Depois da compra, o andamento do pedido fica visível na sua conta do Mercado Livre.</p></article>
-      <article class="card"><h3>Compra protegida</h3><p>As compras seguem as regras e proteções do Mercado Livre vigentes no momento da compra.</p></article>
+      <article class="card"><h3>Escolha sem perder tempo</h3><p>Cada produto entra com o benefício claro logo no card. Você entende em segundos se serve para você.</p></article>
+      <article class="card"><h3>Preço e parcela à vista</h3><p>Valor e parcelamento genérico editável no card, para decidir sem surpresa. Confira o valor final ao finalizar.</p></article>
+      <article class="card"><h3>Compra protegida*</h3><p>Finalize com segurança e acompanhe seu pedido. *Condição editável, conforme as regras vigentes da compra.</p></article>
     </div>
   </section>
 
-  <section id="como-comprar" class="section section-alt">
+  <section class="section section-alt">
+    <h2>Feito para a vida real</h2>
+    <div class="grid grid-3">
+      <article class="card"><h3>Em casa</h3><p>Utilidades que organizam, economizam espaço e cortam tarefa repetida.</p></article>
+      <article class="card"><h3>No trabalho e no estudo</h3><p>Acessórios que deixam a mesa, o celular e a rotina mais leves.</p></article>
+      <article class="card"><h3>No cuidado com você</h3><p>Beleza, bem-estar e lazer para recuperar energia sem complicar.</p></article>
+    </div>
+  </section>
+
+  <section id="como-comprar" class="section">
     <h2>Como comprar</h2>
     <ol class="steps">
-      <li><strong>Escolha o produto</strong><span>Veja os destaques aqui na Bejue Store.</span></li>
-      <li><strong>Clique em Comprar</strong><span>Você será direcionado ao anúncio no Mercado Livre.</span></li>
-      <li><strong>Finalize por lá</strong><span>Confira preço, frete e prazo no anúncio antes de pagar.</span></li>
+      <li><strong>1. Escolha o produto</strong><span>Busque ou filtre na vitrine e veja o benefício de cada item.</span></li>
+      <li><strong>2. Clique em Comprar agora</strong><span>Você vai para a página de finalização do produto escolhido.</span></li>
+      <li><strong>3. Confira e finalize</strong><span>Verifique preço, frete e prazo antes de pagar. Depois, acompanhe o pedido.</span></li>
     </ol>
   </section>
 
-  <section id="faq" class="section">
+  <section id="faq" class="section section-alt">
     <h2>Dúvidas frequentes</h2>
-    <details><summary>Onde a compra é finalizada?</summary><p>No Mercado Livre. Este site é a vitrine da Bejue Store; pagamento e entrega acontecem pela plataforma.</p></details>
-    <details><summary>O preço aqui é o preço final?</summary><p>Confira sempre o valor, o frete e o prazo no anúncio do Mercado Livre antes de finalizar, pois podem mudar.</p></details>
-    <details><summary>Como falo com a loja?</summary><p>Pelo WhatsApp abaixo ou pelas perguntas do anúncio no Mercado Livre.</p></details>
+    <details><summary>Onde a compra é finalizada?</summary><p>Ao clicar em Comprar agora, você é direcionado para a página de finalização do produto. É lá que pagamento e entrega são concluídos.</p></details>
+    <details><summary>O preço aqui é o preço final?</summary><p>Confira sempre valor, frete e prazo na página de finalização antes de pagar, pois podem mudar.</p></details>
+    <details><summary>E se eu precisar trocar?</summary><p>As condições de troca são as vigentes na página de finalização do produto. Confira antes de concluir a compra.</p></details>
+    <details><summary>Como falo com a loja?</summary><p>Pelo WhatsApp abaixo ou pelo e-mail bejuestore@gmail.com.</p></details>
   </section>
 
   <section class="section contact">
-    <h2>Fale com a Bejue Store</h2>
-    <p>Substitua o número abaixo pelo WhatsApp oficial da loja no arquivo index.html.</p>
+    <h2>Quer ajuda para escolher?</h2>
+    <p>Chame a Bejue Store no WhatsApp e diga o que você procura. Número editável no arquivo index.html.</p>
     <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
   </section>
 </main>
 
 <footer>
   <p><img class="footer-logo" src="logo-bejue-recortada.png" alt="bejue"></p>
-  <p>Produtos variados com compra pelo Mercado Livre. Preços, frete e prazos devem ser conferidos no anúncio.</p>
+  <p>Achados que facilitam seu dia. Preços, frete e prazos devem ser conferidos na página de finalização de cada produto.</p>
+  <p><a href="mailto:bejuestore@gmail.com">bejuestore@gmail.com</a></p>
   <p class="fine">© <span id="year"></span> Bejue Store.</p>
 </footer>
 <script src="script.js"></script>

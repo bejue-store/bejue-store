@@ -5,26 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bejue Store — Achados que facilitam seu dia</title>
 <meta name="description" content="Bejue Store: produtos selecionados para casa, tecnologia, beleza e lazer. Escolha, clique em Comprar agora e finalize com segurança.">
+<meta name="theme-color" content="#083e48">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="topbar">Seleção da semana · confira preço e condições ao finalizar a compra</div>
+<a class="skip-link" href="#vitrine">Ir direto para a vitrine</a>
+<div class="topbar">Seleção da semana · curadoria renovada periodicamente, sem pressa inventada — confira preço e condições ao finalizar</div>
 <header class="nav">
-  <a class="logo" href="#" aria-label="Bejue Store — início"><img src="logo-bejue-recortada.png" alt="bejue"></a>
-  <nav>
+  <a class="logo" href="#" aria-label="Bejue Store — início"><img src="logo-bejue-recortada.png" alt="bejue" width="120" height="38" decoding="async"></a>
+  <nav aria-label="Navegação principal">
     <a href="#categorias">Categorias</a>
     <a href="#vitrine">Vitrine</a>
     <a href="#como-comprar">Como comprar</a>
     <a href="#faq">Dúvidas</a>
   </nav>
-  <a class="btn btn-small" href="#vitrine">Comprar agora</a>
+  <div class="nav-actions">
+    <button class="btn btn-small btn-ghost" id="share-store" type="button" aria-label="Compartilhar a Bejue Store">Indicar a loja</button>
+    <a class="btn btn-small" href="#vitrine">Comprar agora</a>
+  </div>
 </header>
 
 <main>
   <section class="hero">
-    <img class="hero-logo" src="logo-bejue-recortada.png" alt="bejue">
+    <img class="hero-logo" src="logo-bejue-recortada.png" alt="bejue" width="340" height="108" decoding="async">
     <p class="eyebrow">Bejue Store</p>
     <h1>Achados que<br>facilitam seu dia.</h1>
     <p class="sub">Produtos selecionados para casa, tecnologia, beleza e lazer — escolhidos pelo benefício, não pelo barulho.</p>
@@ -32,7 +37,7 @@
       <a class="btn" href="#vitrine">Ver a vitrine</a>
       <a class="link" href="#como-comprar">Como funciona &rsaquo;</a>
     </div>
-    <ul class="trust">
+    <ul class="trust" aria-label="Confiança na compra">
       <li>Compra protegida*</li>
       <li>Envio rápido*</li>
       <li>Troca fácil*</li>
@@ -40,36 +45,56 @@
     <p class="fine-hero">*Condições editáveis: confirme as condições vigentes de cada produto antes de publicar.</p>
   </section>
 
-  <section id="categorias" class="section">
-    <h2>Comece pela categoria</h2>
+  <section id="categorias" class="section" aria-labelledby="categorias-titulo">
+    <h2 id="categorias-titulo">Comece pela categoria</h2>
     <p class="section-sub">Toque numa categoria e a vitrine se organiza para você.</p>
     <div class="grid grid-4" id="category-grid"></div>
   </section>
 
-  <section id="vitrine" class="section section-alt">
-    <h2>Vitrine Bejue</h2>
-    <p class="section-sub">Busque, filtre e escolha. Os itens abaixo são exemplos editáveis — substitua pelos produtos reais no arquivo script.js.</p>
+  <section id="vitrine" class="section section-alt" aria-labelledby="vitrine-titulo">
+    <h2 id="vitrine-titulo">Vitrine Bejue</h2>
+    <p class="section-sub">Busque, filtre, favorite e compare. Os itens abaixo são exemplos editáveis — substitua pelos produtos reais no arquivo script.js.</p>
+    <p class="weekly-note"><strong>Seleção da semana:</strong> uma curadoria curta para decidir sem rolar infinitamente. Sem contagem regressiva e sem escassez inventada — quando a seleção mudar, ela muda.</p>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+      <label class="sr-only" for="search">Buscar produto</label>
+      <input id="search" type="search" placeholder="Buscar produto..." autocomplete="off">
       <div class="chips" id="filter-chips" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="toolbar-row">
+        <label class="sort-label" for="sort">Ordenar por
+          <select id="sort" aria-label="Ordenar produtos">
+            <option value="relevancia" selected>Relevância</option>
+            <option value="nome-az">Nome (A–Z)</option>
+            <option value="nome-za">Nome (Z–A)</option>
+          </select>
+        </label>
+        <button class="chip" id="fav-filter" type="button" aria-pressed="false">♥ Só favoritos <span id="fav-count" aria-label="quantidade de favoritos">(0)</span></button>
+        <button class="chip" id="clear-filters" type="button">Limpar filtros</button>
+      </div>
     </div>
     <p class="result-count" id="result-count" aria-live="polite"></p>
     <div id="product-grid" class="grid grid-3"></div>
-    <p class="empty" id="empty-state" hidden>Nenhum produto encontrado. Limpe a busca ou escolha outra categoria.</p>
+    <p class="empty" id="empty-state" hidden>Nenhum produto encontrado. Limpe a busca, desative “só favoritos” ou escolha outra categoria.</p>
+
+    <div class="explore" aria-labelledby="explore-titulo">
+      <h3 id="explore-titulo">Continue explorando</h3>
+      <p id="explore-sub">Sugestões da mesma categoria do que você está vendo.</p>
+      <div id="explore-grid" class="explore-grid"></div>
+    </div>
   </section>
 
-  <section class="section">
-    <h2>Por que comprar na Bejue</h2>
+  <section class="section" aria-labelledby="porque-titulo">
+    <h2 id="porque-titulo">Por que comprar na Bejue</h2>
     <p class="section-sub">Curadoria simples: só entra o que resolve um problema real da rotina.</p>
     <div class="grid grid-3">
-      <article class="card"><h3>Escolha sem perder tempo</h3><p>Cada produto entra com o benefício claro logo no card. Você entende em segundos se serve para você.</p></article>
-      <article class="card"><h3>Preço e parcela à vista</h3><p>Valor e parcelamento genérico editável no card, para decidir sem surpresa. Confira o valor final ao finalizar.</p></article>
+      <article class="card"><h3>Escolha sem perder tempo</h3><p>Cada produto entra com o benefício claro logo no card, antes do preço. Você entende em segundos se serve para você.</p></article>
+      <article class="card"><h3>Compare antes de decidir</h3><p>Favorite o que gostou e compare até 3 produtos lado a lado — benefício, uso na rotina e preço, sem abrir dez abas.</p></article>
       <article class="card"><h3>Compra protegida*</h3><p>Finalize com segurança e acompanhe seu pedido. *Condição editável, conforme as regras vigentes da compra.</p></article>
     </div>
   </section>
 
-  <section class="section section-alt">
-    <h2>Feito para a vida real</h2>
+  <section class="section section-alt" aria-labelledby="vida-real-titulo">
+    <h2 id="vida-real-titulo">Feito para a vida real</h2>
+    <p class="section-sub">Sem depoimento inventado: o que vale é onde cada achado entra na sua rotina.</p>
     <div class="grid grid-3">
       <article class="card"><h3>Em casa</h3><p>Utilidades que organizam, economizam espaço e cortam tarefa repetida.</p></article>
       <article class="card"><h3>No trabalho e no estudo</h3><p>Acessórios que deixam a mesa, o celular e a rotina mais leves.</p></article>
@@ -77,36 +102,83 @@
     </div>
   </section>
 
-  <section id="como-comprar" class="section">
-    <h2>Como comprar</h2>
+  <section id="como-comprar" class="section" aria-labelledby="como-titulo">
+    <h2 id="como-titulo">Como comprar</h2>
     <ol class="steps">
-      <li><strong>1. Escolha o produto</strong><span>Busque ou filtre na vitrine e veja o benefício de cada item.</span></li>
+      <li><strong>1. Escolha o produto</strong><span>Busque ou filtre na vitrine, abra a vista rápida e veja o benefício de cada item.</span></li>
       <li><strong>2. Clique em Comprar agora</strong><span>Você vai para a página de finalização do produto escolhido.</span></li>
       <li><strong>3. Confira e finalize</strong><span>Verifique preço, frete e prazo antes de pagar. Depois, acompanhe o pedido.</span></li>
     </ol>
   </section>
 
-  <section id="faq" class="section section-alt">
-    <h2>Dúvidas frequentes</h2>
+  <section id="interesse" class="section section-alt" aria-labelledby="interesse-titulo">
+    <h2 id="interesse-titulo">Não achou o que procurava?</h2>
+    <p class="section-sub">Deixe seu nome e o que você procura. A gente recebe pelo WhatsApp ou e-mail e te ajuda a escolher — sem cadastro e sem spam.</p>
+    <form class="interest-form" id="interest-form" novalidate>
+      <label for="interest-name">Seu nome
+        <input id="interest-name" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required>
+      </label>
+      <label for="interest-what">O que você procura?
+        <input id="interest-what" name="interesse" type="text" placeholder="Ex.: algo para organizar a cozinha" required>
+      </label>
+      <p class="form-error" id="interest-error" role="alert" hidden>Preencha nome e interesse para continuar.</p>
+      <div class="interest-actions">
+        <button class="btn" type="submit" data-channel="whatsapp">Enviar pelo WhatsApp</button>
+        <button class="btn btn-outline" type="submit" data-channel="email">Enviar por e-mail</button>
+      </div>
+      <p class="fine-note">O WhatsApp da loja é editável no arquivo script.js (constante WHATSAPP_LOJA). E-mail: bejuestore@gmail.com.</p>
+    </form>
+  </section>
+
+  <section id="faq" class="section" aria-labelledby="faq-titulo">
+    <h2 id="faq-titulo">Dúvidas frequentes</h2>
     <details><summary>Onde a compra é finalizada?</summary><p>Ao clicar em Comprar agora, você é direcionado para a página de finalização do produto. É lá que pagamento e entrega são concluídos.</p></details>
     <details><summary>O preço aqui é o preço final?</summary><p>Confira sempre valor, frete e prazo na página de finalização antes de pagar, pois podem mudar.</p></details>
     <details><summary>E se eu precisar trocar?</summary><p>As condições de troca são as vigentes na página de finalização do produto. Confira antes de concluir a compra.</p></details>
-    <details><summary>Como falo com a loja?</summary><p>Pelo WhatsApp abaixo ou pelo e-mail bejuestore@gmail.com.</p></details>
+    <details><summary>Como falo com a loja?</summary><p>Pelo formulário acima, pelo WhatsApp ou pelo e-mail bejuestore@gmail.com.</p></details>
   </section>
 
   <section class="section contact">
     <h2>Quer ajuda para escolher?</h2>
-    <p>Chame a Bejue Store no WhatsApp e diga o que você procura. Número editável no arquivo index.html.</p>
-    <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <p>Chame a Bejue Store no WhatsApp e diga o que você procura. Número editável no arquivo script.js.</p>
+    <div class="hero-actions">
+      <a class="btn" id="whatsapp-cta" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <button class="btn btn-outline" id="share-store-2" type="button">Indicar a loja para alguém</button>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p><img class="footer-logo" src="logo-bejue-recortada.png" alt="bejue"></p>
+  <p><img class="footer-logo" src="logo-bejue-recortada.png" alt="bejue" width="160" height="54" loading="lazy" decoding="async"></p>
   <p>Achados que facilitam seu dia. Preços, frete e prazos devem ser conferidos na página de finalização de cada produto.</p>
   <p><a href="mailto:bejuestore@gmail.com">bejuestore@gmail.com</a></p>
   <p class="fine">© <span id="year"></span> Bejue Store.</p>
 </footer>
-<script src="script.js"></script>
+
+<!-- Painel de comparação (até 3 produtos) -->
+<section class="compare-bar" id="compare-bar" aria-label="Comparação de produtos" hidden>
+  <div class="compare-bar-inner">
+    <strong id="compare-title">Comparar (0/3)</strong>
+    <div class="compare-chips" id="compare-chips"></div>
+    <div class="compare-actions">
+      <button class="btn btn-small" id="compare-open" type="button" aria-expanded="false" aria-controls="compare-panel">Ver comparação</button>
+      <button class="chip" id="compare-clear" type="button">Limpar</button>
+    </div>
+  </div>
+  <div class="compare-panel" id="compare-panel" hidden></div>
+</section>
+
+<!-- Vista rápida do produto -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-benefit">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Fechar vista rápida">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<a class="mobile-cta" href="#vitrine" aria-label="Ir para a vitrine de produtos">Ver a vitrine</a>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<script src="script.js" defer></script>
 </body>
 </html>

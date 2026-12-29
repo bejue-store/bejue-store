@@ -18,9 +18,9 @@ const produtos = [
     uso: "No uso real: entra naquele canto que vive bagunçado e devolve a bancada livre para o resto do dia.",
     preco: "Ver preço atual",
     parcelamento: "Preço, frete e prazo na página de finalização",
-    selo: "Mais procurado",
+    selo: "",
     link: "#",
-    imagemTexto: "Foto em breve"
+    imagemTexto: "bejue"
   },
   {
     id: "produto-exemplo-2",
@@ -30,9 +30,9 @@ const produtos = [
     uso: "No uso real: fica na mesa ou na bolsa e corta aquela interrupção boba que se repete todo dia.",
     preco: "Ver preço atual",
     parcelamento: "Preço, frete e prazo na página de finalização",
-    selo: "Novidade",
+    selo: "",
     link: "#",
-    imagemTexto: "Foto em breve"
+    imagemTexto: "bejue"
   },
   {
     id: "produto-exemplo-3",
@@ -44,7 +44,7 @@ const produtos = [
     parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "",
     link: "#",
-    imagemTexto: "Foto em breve"
+    imagemTexto: "bejue"
   },
   {
     id: "produto-exemplo-4",
@@ -56,7 +56,7 @@ const produtos = [
     parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "",
     link: "#",
-    imagemTexto: "Foto em breve"
+    imagemTexto: "bejue"
   },
   {
     id: "produto-exemplo-5",
@@ -66,9 +66,9 @@ const produtos = [
     uso: "No uso real: resolve em minutos a tarefa que hoje toma o dobro do tempo na faxina da semana.",
     preco: "Ver preço atual",
     parcelamento: "Preço, frete e prazo na página de finalização",
-    selo: "Custo-benefício",
+    selo: "",
     link: "#",
-    imagemTexto: "Foto em breve"
+    imagemTexto: "bejue"
   },
   {
     id: "produto-exemplo-6",
@@ -80,7 +80,7 @@ const produtos = [
     parcelamento: "Preço, frete e prazo na página de finalização",
     selo: "",
     link: "#",
-    imagemTexto: "Foto em breve"
+    imagemTexto: "bejue"
   }
 ];
 
@@ -239,8 +239,7 @@ function renderProdutos() {
       "<p class=\"price\">" + esc(p.preco) + "</p>" +
       "<p class=\"installments\">" + esc(p.parcelamento) + "</p>" +
       "<a class=\"btn btn-buy\" href=\"" + esc(p.link) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"Comprar agora: " + esc(p.nome) + "\">Comprar agora</a>" +
-      botoesProduto(p) +
-      "<p class=\"microtrust\">Compra protegida* · Envio rápido* · Troca fácil*</p>";
+      botoesProduto(p);
     grid.appendChild(card);
   });
   emptyState.hidden = visiveis.length > 0;
@@ -387,7 +386,7 @@ function conteudoModal(p) {
     "<p class=\"installments\">" + esc(p.parcelamento) + "</p>" +
     "<a class=\"btn btn-buy\" href=\"" + esc(p.link) + "\" target=\"_blank\" rel=\"noopener\">Comprar agora</a>" +
     botoesProduto(p) +
-    "<p class=\"microtrust\">Compra protegida* · Envio rápido* · Troca fácil* — confira as condições ao finalizar.</p>";
+    "<p class=\"fine-note\">Preço, frete e prazo você confere na finalização, antes de pagar.</p>";
   if (relacionados.length) {
     html += "<div class=\"modal-related\"><h4>Continue explorando em " + esc(p.categoria) + "</h4>";
     relacionados.forEach((o) => {

@@ -506,6 +506,15 @@ document.addEventListener("click", (event) => {
   }
 });
 
+// Categorias do hero: filtram a vitrine e levam direto para ela.
+document.querySelectorAll("[data-hero-category]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    categoriaAtiva = botao.dataset.heroCategory;
+    renderChips(); renderProdutos();
+    $("vitrine").scrollIntoView({ behavior: "smooth" });
+  });
+});
+
 // ---------- Inicio ----------
 renderCategorias();
 renderChips();

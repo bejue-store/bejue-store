@@ -16,7 +16,7 @@
 </head>
 <body>
 <a class="skip-link" href="#vitrine">Ir direto para a vitrine</a>
-<div class="topbar">A gente garimpa, você escolhe com calma. Sem pressa inventada, sem promessa milagrosa.</div>
+<div class="topbar"><span>Seleção da semana no ar</span><a href="#vitrine">Ver os achados</a></div>
 <header class="nav">
   <a class="logo" href="#" aria-label="Bejue Store — início"><img src="logo-bejue-clara.png" alt="bejue" width="120" height="52" decoding="async"></a>
   <nav aria-label="Navegação principal">
@@ -26,6 +26,7 @@
     <a href="#faq">Dúvidas</a>
   </nav>
   <div class="nav-actions">
+    <a class="nav-search" href="#vitrine" aria-label="Buscar na vitrine">⌕</a>
     <button class="btn btn-small btn-ghost" id="share-store" type="button" aria-label="Compartilhar a Bejue Store">Indicar a loja</button>
     <a class="btn btn-small" href="#vitrine">Comprar agora</a>
   </div>
@@ -39,7 +40,18 @@
     <p class="sub">Sabe aquele produto pequeno que resolve um incômodo de todo dia? É isso que a gente procura para você: casa, tecnologia, beleza e lazer, escolhidos pelo benefício de verdade, não pelo barulho.</p>
     <div class="hero-actions">
       <a class="btn" href="#vitrine">Quero ver os achados</a>
-      <a class="link" href="#como-comprar">Como a gente trabalha &rsaquo;</a>
+      <a class="btn btn-pill-outline" href="#como-comprar">Como a gente trabalha</a>
+    </div>
+    <div class="hero-categories" aria-label="Comprar por categoria">
+      <button type="button" data-hero-category="Casa e utilidades">Casa</button>
+      <button type="button" data-hero-category="Tecnologia">Tecnologia</button>
+      <button type="button" data-hero-category="Beleza e cuidados">Beleza</button>
+      <button type="button" data-hero-category="Esporte e lazer">Lazer</button>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <span class="hero-sun"></span><span class="hero-orbit"></span>
+      <img src="logo-bejue-creme.png" alt="" width="520" height="216" decoding="async">
+      <span class="hero-caption">feito para a vida real</span>
     </div>
     <ul class="trust" aria-label="Confiança na compra">
       <li>Compra protegida*</li>
